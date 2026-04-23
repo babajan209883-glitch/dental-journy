@@ -1,0 +1,3755 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Aurum Capital — Strategic Wealth Management. We architect generational wealth through bespoke investment strategies, institutional-grade research, and uncompromising fiduciary standards.">
+  <meta name="keywords" content="wealth management, investment strategy, fintech, portfolio management, private banking, Aurum Capital">
+  <meta name="author" content="Aurum Capital">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="Aurum Capital — Strategic Wealth Architecture">
+  <meta property="og:description" content="Generational wealth through institutional-grade strategy.">
+  <meta property="og:type" content="website">
+  <title>Aurum Capital — Strategic Wealth Architecture</title>
+
+  <!-- Preconnect for performance -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=DM+Sans:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+/* ============================================================
+   CSS VARIABLES — THE SINGLE SOURCE OF TRUTH FOR THE ENTIRE PALETTE
+   ============================================================ */
+:root {
+  /* --- Dark Theme (Default) --- */
+  --bg-primary: #0a0a0a;
+  --bg-secondary: #111111;
+  --bg-tertiary: #1a1a1a;
+  --bg-card: #141414;
+  --bg-elevated: #1e1e1e;
+
+  --text-primary: #f0ece4;
+  --text-secondary: #a8a29e;
+  --text-muted: #6b6560;
+  --text-accent: #d4a843;
+
+  --accent-gold: #d4a843;
+  --accent-gold-light: #e8c76a;
+  --accent-gold-dark: #b08930;
+  --accent-gold-subtle: rgba(212, 168, 67, 0.08);
+  --accent-gold-glow: rgba(212, 168, 67, 0.25);
+
+  --charcoal-deep: #0d0d0d;
+  --charcoal-mid: #1c1c1c;
+  --charcoal-light: #2a2a2a;
+
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --border-card: rgba(255, 255, 255, 0.08);
+  --border-gold: rgba(212, 168, 67, 0.2);
+
+  --glass-bg: rgba(10, 10, 10, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-blur: 20px;
+
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 8px 32px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 16px 64px rgba(0, 0, 0, 0.5);
+  --shadow-gold: 0 4px 30px rgba(212, 168, 67, 0.15);
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-full: 9999px;
+
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'DM Sans', -apple-system, sans-serif;
+
+  --fs-hero: clamp(3rem, 7vw, 6.5rem);
+  --fs-h1: clamp(2.2rem, 5vw, 4rem);
+  --fs-h2: clamp(1.8rem, 3.5vw, 3rem);
+  --fs-h3: clamp(1.3rem, 2vw, 1.75rem);
+  --fs-h4: clamp(1.1rem, 1.5vw, 1.35rem);
+  --fs-body: clamp(0.95rem, 1.1vw, 1.1rem);
+  --fs-small: clamp(0.8rem, 0.9vw, 0.9rem);
+  --fs-caption: clamp(0.7rem, 0.8vw, 0.8rem);
+
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 2rem;
+  --space-lg: 4rem;
+  --space-xl: 6rem;
+  --space-2xl: 10rem;
+
+  --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-base: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-spring: 0.5s cubic-bezier(0.68, -0.15, 0.27, 1.15);
+
+  --nav-height: 80px;
+  --container-max: 1320px;
+  --container-narrow: 900px;
+  --container-wide: 1500px;
+
+  --z-back: -1;
+  --z-base: 1;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-modal: 300;
+  --z-toast: 400;
+}
+
+/* ============================================================
+   LIGHT THEME OVERRIDES
+   ============================================================ */
+[data-theme="light"] {
+  --bg-primary: #f8f6f1;
+  --bg-secondary: #f0ece4;
+  --bg-tertiary: #e8e2d8;
+  --bg-card: #ffffff;
+  --bg-elevated: #ffffff;
+
+  --text-primary: #1a1714;
+  --text-secondary: #5c564d;
+  --text-muted: #9a9288;
+  --text-accent: #b08930;
+
+  --charcoal-deep: #f0ece4;
+  --charcoal-mid: #e8e2d8;
+  --charcoal-light: #ddd6ca;
+
+  --border-subtle: rgba(0, 0, 0, 0.06);
+  --border-card: rgba(0, 0, 0, 0.08);
+  --border-gold: rgba(176, 137, 48, 0.3);
+
+  --glass-bg: rgba(248, 246, 241, 0.78);
+  --glass-border: rgba(0, 0, 0, 0.06);
+
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 8px 32px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 16px 64px rgba(0, 0, 0, 0.1);
+  --shadow-gold: 0 4px 30px rgba(176, 137, 48, 0.12);
+}
+
+/* ============================================================
+   CUSTOM SCROLLBAR — REFINED, ON-BRAND
+   ============================================================ */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--charcoal-light);
+  border-radius: var(--radius-full);
+  border: 2px solid var(--bg-primary);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-gold-dark);
+}
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--charcoal-light) var(--bg-primary);
+}
+
+/* ============================================================
+   RESET & BASE STYLES
+   ============================================================ */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--nav-height);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  font-weight: 400;
+  line-height: 1.7;
+  color: var(--text-primary);
+  background-color: var(--bg-primary);
+  overflow-x: hidden;
+  transition: background-color var(--transition-slow), color var(--transition-slow);
+}
+
+img, video, svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+}
+
+ul, ol {
+  list-style: none;
+}
+
+::selection {
+  background: var(--accent-gold);
+  color: var(--bg-primary);
+}
+
+/* ============================================================
+   UTILITY CLASSES
+   ============================================================ */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
+}
+
+.container--narrow {
+  max-width: var(--container-narrow);
+}
+
+.container--wide {
+  max-width: var(--container-wide);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.text-gold { color: var(--accent-gold); }
+.text-muted { color: var(--text-muted); }
+.text-secondary { color: var(--text-secondary); }
+
+.section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+  margin-bottom: var(--space-sm);
+}
+.section-label::before {
+  content: '';
+  width: 28px;
+  height: 1px;
+  background: var(--accent-gold);
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: var(--fs-h2);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--text-primary);
+  margin-bottom: var(--space-sm);
+}
+
+.section-desc {
+  font-size: var(--fs-body);
+  color: var(--text-secondary);
+  max-width: 600px;
+  line-height: 1.8;
+}
+
+/* ============================================================
+   REVEAL ON SCROLL ANIMATIONS
+   ============================================================ */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+[data-reveal].revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+[data-reveal="left"] {
+  transform: translateX(-60px);
+}
+[data-reveal="left"].revealed {
+  transform: translateX(0);
+}
+[data-reveal="right"] {
+  transform: translateX(60px);
+}
+[data-reveal="right"].revealed {
+  transform: translateX(0);
+}
+[data-reveal="scale"] {
+  transform: scale(0.9);
+}
+[data-reveal="scale"].revealed {
+  transform: scale(1);
+}
+[data-reveal="fade"] {
+  transform: none;
+}
+/* Stagger children */
+[data-stagger] > [data-reveal]:nth-child(1) { transition-delay: 0ms; }
+[data-stagger] > [data-reveal]:nth-child(2) { transition-delay: 100ms; }
+[data-stagger] > [data-reveal]:nth-child(3) { transition-delay: 200ms; }
+[data-stagger] > [data-reveal]:nth-child(4) { transition-delay: 300ms; }
+[data-stagger] > [data-reveal]:nth-child(5) { transition-delay: 400ms; }
+[data-stagger] > [data-reveal]:nth-child(6) { transition-delay: 500ms; }
+[data-stagger] > [data-reveal]:nth-child(7) { transition-delay: 600ms; }
+[data-stagger] > [data-reveal]:nth-child(8) { transition-delay: 700ms; }
+
+/* ============================================================
+   KEYFRAME ANIMATIONS
+   ============================================================ */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.85); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-40px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(40px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+@keyframes rotateReverse {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(-360deg); }
+}
+@keyframes pulse {
+  0%, 100% { opacity: 0.4; }
+  50%      { opacity: 1; }
+}
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-12px); }
+}
+@keyframes lineGrow {
+  from { transform: scaleY(0); }
+  to   { transform: scaleY(1); }
+}
+@keyframes dotPulse {
+  0%, 100% { box-shadow: 0 0 0 0 var(--accent-gold-glow); }
+  50%      { box-shadow: 0 0 0 10px rgba(212, 168, 67, 0); }
+}
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes borderGlow {
+  0%, 100% { border-color: var(--border-gold); }
+  50%      { border-color: var(--accent-gold); }
+}
+@keyframes marquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+@keyframes heroParallaxShift {
+  0%, 100% { transform: translate(0, 0) scale(1.05); }
+  25%      { transform: translate(-10px, 5px) scale(1.06); }
+  50%      { transform: translate(5px, -8px) scale(1.04); }
+  75%      { transform: translate(-5px, 3px) scale(1.06); }
+}
+
+/* ============================================================
+   PRELOADER
+   ============================================================ */
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: var(--bg-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+.preloader.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.preloader__ring {
+  position: relative;
+  width: 100px;
+  height: 100px;
+}
+.preloader__ring-outer {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 3px solid transparent;
+  border-top-color: var(--accent-gold);
+  border-right-color: var(--accent-gold-dark);
+  animation: rotate 1s cubic-bezier(0.68, -0.15, 0.27, 1.15) infinite;
+  filter: drop-shadow(0 0 8px var(--accent-gold-glow));
+}
+.preloader__ring-inner {
+  position: absolute;
+  inset: 14px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  border-bottom-color: rgba(212, 168, 67, 0.3);
+  animation: rotateReverse 1.6s linear infinite;
+}
+.preloader__glow {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 6px; height: 6px;
+  background: radial-gradient(circle, var(--accent-gold-glow), transparent 70%);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+/* ============================================================
+   HEADER — GLASSMORPHIC STICKY NAVIGATION
+   ============================================================ */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--nav-height);
+  z-index: var(--z-sticky);
+  transition: background var(--transition-base),
+              box-shadow var(--transition-base),
+              backdrop-filter var(--transition-base);
+}
+.header.scrolled {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border-bottom: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-sm);
+}
+.header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+  max-width: var(--container-wide);
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
+}
+
+/* Logo */
+.header__logo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+  z-index: 10;
+}
+.header__logo-icon {
+  width: 36px;
+  height: 36px;
+  border: 2px solid var(--accent-gold);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  color: var(--accent-gold);
+  transition: transform var(--transition-spring), box-shadow var(--transition-base);
+}
+.header__logo:hover .header__logo-icon {
+  transform: rotate(90deg);
+  box-shadow: var(--shadow-gold);
+}
+
+/* Desktop Nav */
+.header__nav {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+.header__nav-link {
+  position: relative;
+  padding: 0.5rem 1rem;
+  font-size: var(--fs-small);
+  font-weight: 500;
+  color: var(--text-secondary);
+  letter-spacing: 0.02em;
+  border-radius: var(--radius-sm);
+  transition: color var(--transition-fast), background var(--transition-fast);
+}
+.header__nav-link:hover,
+.header__nav-link.active {
+  color: var(--text-primary);
+  background: var(--accent-gold-subtle);
+}
+.header__nav-link.active::after {
+  content: '';
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 16px;
+  height: 2px;
+  background: var(--accent-gold);
+  border-radius: var(--radius-full);
+}
+
+/* Header Actions */
+.header__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  z-index: 10;
+}
+
+/* Theme Toggle — Neumorphic in light, flat in dark */
+.theme-toggle {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  color: var(--text-secondary);
+  transition: all var(--transition-base);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-tertiary);
+  box-shadow: 4px 4px 10px rgba(0,0,0,0.25), -2px -2px 8px rgba(255,255,255,0.03);
+}
+[data-theme="light"] .theme-toggle {
+  box-shadow: 4px 4px 10px rgba(0,0,0,0.08), -2px -2px 8px rgba(255,255,255,0.9);
+  background: var(--bg-secondary);
+}
+.theme-toggle:hover {
+  color: var(--accent-gold);
+  border-color: var(--border-gold);
+  box-shadow: var(--shadow-gold);
+}
+.theme-toggle i {
+  transition: transform var(--transition-spring);
+}
+.theme-toggle:hover i {
+  transform: rotate(30deg);
+}
+
+/* CTA Button — Neumorphic States */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.5rem;
+  font-size: var(--fs-small);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--bg-primary);
+  background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-dark));
+  border-radius: var(--radius-full);
+  transition: all var(--transition-base);
+  box-shadow: 0 4px 15px rgba(212, 168, 67, 0.3),
+              inset 0 1px 0 rgba(255,255,255,0.2);
+  position: relative;
+  overflow: hidden;
+}
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.15), transparent);
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+.btn-primary:hover::before {
+  opacity: 1;
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(212, 168, 67, 0.4),
+              inset 0 1px 0 rgba(255,255,255,0.25);
+}
+.btn-primary:active {
+  transform: translateY(0);
+  box-shadow: inset 0 2px 6px rgba(0,0,0,0.2),
+              0 2px 8px rgba(212, 168, 67, 0.2);
+}
+
+/* Neumorphic outline button */
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.5rem;
+  font-size: var(--fs-small);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--accent-gold);
+  background: transparent;
+  border: 1.5px solid var(--border-gold);
+  border-radius: var(--radius-full);
+  transition: all var(--transition-base);
+  box-shadow: inset 0 0 0 0 transparent;
+}
+.btn-outline:hover {
+  background: var(--accent-gold-subtle);
+  border-color: var(--accent-gold);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-gold);
+}
+.btn-outline:active {
+  transform: translateY(0);
+  box-shadow: inset 0 2px 8px rgba(212, 168, 67, 0.15);
+}
+
+/* Large variant */
+.btn-primary--lg {
+  padding: 0.9rem 2.2rem;
+  font-size: var(--fs-body);
+}
+.btn-outline--lg {
+  padding: 0.9rem 2.2rem;
+  font-size: var(--fs-body);
+}
+
+/* Mobile Hamburger */
+.header__hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  width: 28px;
+  padding: 4px 0;
+  z-index: 10;
+}
+.header__hamburger span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: var(--text-primary);
+  border-radius: 2px;
+  transition: all var(--transition-base);
+  transform-origin: center;
+}
+.header__hamburger.open span:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+.header__hamburger.open span:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+.header__hamburger.open span:nth-child(3) {
+  transform: rotate(-45deg) translate(5px, -5px);
+}
+
+/* Mobile Nav Overlay */
+.mobile-nav {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  background: var(--bg-primary);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  opacity: 0;
+  visibility: hidden;
+  transition: all var(--transition-slow);
+}
+.mobile-nav.open {
+  opacity: 1;
+  visibility: visible;
+}
+.mobile-nav a {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 5vw, 2.5rem);
+  font-weight: 600;
+  color: var(--text-secondary);
+  transition: color var(--transition-fast), transform var(--transition-spring);
+}
+.mobile-nav a:hover {
+  color: var(--accent-gold);
+  transform: translateX(8px);
+}
+
+/* ============================================================
+   HERO SECTION — SPLIT-SCREEN LAYOUT
+   ============================================================ */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  overflow: hidden;
+  padding-top: var(--nav-height);
+}
+
+/* Left Content Panel */
+.hero__content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: var(--space-xl) var(--space-lg);
+  position: relative;
+  z-index: 2;
+}
+.hero__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 1rem;
+  background: var(--accent-gold-subtle);
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius-full);
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+  width: fit-content;
+  animation: fadeInDown 0.8s ease 0.3s both;
+}
+.hero__badge-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--accent-gold);
+  border-radius: 50%;
+  animation: dotPulse 2s ease infinite;
+}
+.hero__title {
+  font-family: var(--font-display);
+  font-size: var(--fs-hero);
+  font-weight: 800;
+  line-height: 1.05;
+  color: var(--text-primary);
+  margin-top: var(--space-md);
+  animation: fadeInUp 0.8s ease 0.5s both;
+}
+.hero__title-accent {
+  color: var(--accent-gold);
+  position: relative;
+}
+.hero__title-accent::after {
+  content: '';
+  position: absolute;
+  bottom: 0.05em;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent-gold), transparent);
+  border-radius: 2px;
+}
+.hero__description {
+  font-size: clamp(1rem, 1.2vw, 1.2rem);
+  color: var(--text-secondary);
+  line-height: 1.8;
+  max-width: 480px;
+  margin-top: var(--space-md);
+  animation: fadeInUp 0.8s ease 0.7s both;
+}
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: var(--space-lg);
+  animation: fadeInUp 0.8s ease 0.9s both;
+}
+.hero__metrics {
+  display: flex;
+  gap: var(--space-lg);
+  margin-top: var(--space-xl);
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--border-subtle);
+  animation: fadeInUp 0.8s ease 1.1s both;
+}
+.hero__metric-value {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1;
+}
+.hero__metric-label {
+  font-size: var(--fs-caption);
+  color: var(--text-muted);
+  margin-top: 0.3rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* Right Visual Panel */
+.hero__visual {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.hero__visual-bg {
+  position: absolute;
+  inset: -20px;
+  background: url('https://picsum.photos/seed/aurum-gold-abstract/1200/1600.jpg') center/cover no-repeat;
+  animation: heroParallaxShift 20s ease-in-out infinite;
+  filter: brightness(0.35) saturate(0.7);
+  transition: filter var(--transition-slow);
+}
+[data-theme="light"] .hero__visual-bg {
+  filter: brightness(0.55) saturate(0.8);
+}
+.hero__visual-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--bg-primary) 0%, transparent 50%, var(--bg-primary) 100%);
+}
+.hero__visual-content {
+  position: relative;
+  z-index: 2;
+  width: 340px;
+  padding: 2.5rem;
+  background: var(--glass-bg);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  animation: scaleIn 1s ease 0.6s both;
+}
+.hero__visual-card-title {
+  font-family: var(--font-display);
+  font-size: var(--fs-h4);
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.25rem;
+}
+.hero__visual-card-sub {
+  font-size: var(--fs-caption);
+  color: var(--text-muted);
+  margin-bottom: var(--space-md);
+}
+.hero__visual-chart {
+  width: 100%;
+  height: 140px;
+  position: relative;
+  margin-bottom: var(--space-md);
+}
+.hero__visual-stat {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: var(--space-sm);
+  border-top: 1px solid var(--border-subtle);
+}
+.hero__visual-stat-label {
+  font-size: var(--fs-small);
+  color: var(--text-muted);
+}
+.hero__visual-stat-value {
+  font-size: var(--fs-h4);
+  font-weight: 700;
+  color: #4ade80;
+}
+.hero__visual-stat-value--gold {
+  color: var(--accent-gold);
+}
+
+/* ============================================================
+   MARQUEE TICKER
+   ============================================================ */
+.ticker {
+  padding: var(--space-md) 0;
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  overflow: hidden;
+  background: var(--bg-secondary);
+}
+.ticker__track {
+  display: flex;
+  gap: 3rem;
+  animation: marquee 30s linear infinite;
+  width: max-content;
+}
+.ticker__item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  white-space: nowrap;
+  font-size: var(--fs-small);
+  color: var(--text-muted);
+  font-weight: 500;
+}
+.ticker__item-name {
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+.ticker__item-value {
+  color: #4ade80;
+  font-variant-numeric: tabular-nums;
+}
+.ticker__item-value.down {
+  color: #f87171;
+}
+.ticker__separator {
+  width: 4px;
+  height: 4px;
+  background: var(--text-muted);
+  border-radius: 50%;
+  opacity: 0.4;
+}
+
+/* ============================================================
+   ABOUT / OVERVIEW SECTION
+   ============================================================ */
+.about {
+  padding: var(--space-2xl) 0;
+}
+.about__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-xl);
+  align-items: center;
+}
+.about__image-wrapper {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  aspect-ratio: 4/5;
+}
+.about__image-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-slow);
+}
+.about__image-wrapper:hover img {
+  transform: scale(1.04);
+}
+.about__image-accent {
+  position: absolute;
+  top: -15px;
+  right: -15px;
+  width: 120px;
+  height: 120px;
+  border: 2px solid var(--accent-gold);
+  border-radius: var(--radius-md);
+  opacity: 0.3;
+  z-index: -1;
+}
+.about__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+.about__stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-sm);
+  margin-top: var(--space-sm);
+}
+.about__stat {
+  padding: 1.25rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-md);
+  text-align: center;
+  transition: all var(--transition-base);
+}
+.about__stat:hover {
+  border-color: var(--border-gold);
+  box-shadow: var(--shadow-gold);
+  transform: translateY(-4px);
+}
+.about__stat-number {
+  font-family: var(--font-display);
+  font-size: var(--fs-h3);
+  font-weight: 700;
+  color: var(--accent-gold);
+  line-height: 1;
+}
+.about__stat-text {
+  font-size: var(--fs-caption);
+  color: var(--text-muted);
+  margin-top: 0.3rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* ============================================================
+   SERVICES — BENTO GRID
+   ============================================================ */
+.services {
+  padding: var(--space-2xl) 0;
+  background: var(--bg-secondary);
+}
+.services__header {
+  text-align: center;
+  margin-bottom: var(--space-xl);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.services__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: auto auto;
+  gap: 1.25rem;
+}
+/* Bento: first card spans 2 cols, 2 rows */
+.services__card {
+  padding: 2rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-lg);
+  transition: all var(--transition-base);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.services__card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+  opacity: 0;
+  transition: opacity var(--transition-base);
+}
+.services__card:hover::before {
+  opacity: 1;
+}
+.services__card:hover {
+  border-color: var(--border-gold);
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-md), var(--shadow-gold);
+}
+.services__card--featured {
+  grid-column: span 2;
+  grid-row: span 2;
+  padding: 2.5rem;
+}
+.services__card--wide {
+  grid-column: span 2;
+}
+.services__card-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-md);
+  background: var(--accent-gold-subtle);
+  border: 1px solid var(--border-gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-gold);
+  font-size: 1.15rem;
+  margin-bottom: var(--space-sm);
+  transition: all var(--transition-base);
+}
+.services__card:hover .services__card-icon {
+  background: var(--accent-gold);
+  color: var(--bg-primary);
+  box-shadow: var(--shadow-gold);
+}
+.services__card-title {
+  font-family: var(--font-display);
+  font-size: var(--fs-h4);
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+}
+.services__card-text {
+  font-size: var(--fs-small);
+  color: var(--text-secondary);
+  line-height: 1.7;
+  flex-grow: 1;
+}
+.services__card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: var(--space-sm);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  color: var(--accent-gold);
+  transition: gap var(--transition-fast);
+}
+.services__card:hover .services__card-link {
+  gap: 0.8rem;
+}
+
+/* ============================================================
+   PROCESS — VERTICAL TIMELINE
+   ============================================================ */
+.process {
+  padding: var(--space-2xl) 0;
+}
+.process__header {
+  text-align: center;
+  margin-bottom: var(--space-xl);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.process__timeline {
+  position: relative;
+  max-width: 800px;
+  margin-inline: auto;
+}
+.process__line {
+  position: absolute;
+  left: 28px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--border-subtle);
+}
+.process__line-fill {
+  width: 100%;
+  height: 0%;
+  background: linear-gradient(180deg, var(--accent-gold), var(--accent-gold-dark));
+  transition: height 0.1s linear;
+  border-radius: 2px;
+}
+.process__step {
+  position: relative;
+  padding-left: 80px;
+  padding-bottom: var(--space-lg);
+}
+.process__step:last-child {
+  padding-bottom: 0;
+}
+.process__dot {
+  position: absolute;
+  left: 18px;
+  top: 4px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--bg-primary);
+  border: 2px solid var(--charcoal-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-base);
+  z-index: 2;
+}
+.process__dot-inner {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--charcoal-light);
+  transition: all var(--transition-base);
+}
+.process__step.active .process__dot {
+  border-color: var(--accent-gold);
+  box-shadow: 0 0 0 6px var(--accent-gold-subtle);
+}
+.process__step.active .process__dot-inner {
+  background: var(--accent-gold);
+}
+.process__step-number {
+  font-family: var(--font-display);
+  font-size: var(--fs-caption);
+  font-weight: 700;
+  color: var(--accent-gold);
+  letter-spacing: 0.1em;
+  margin-bottom: 0.3rem;
+}
+.process__step-title {
+  font-family: var(--font-display);
+  font-size: var(--fs-h4);
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.4rem;
+}
+.process__step-text {
+  font-size: var(--fs-small);
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+/* ============================================================
+   CASE STUDIES — DYNAMIC CARDS
+   ============================================================ */
+.cases {
+  padding: var(--space-2xl) 0;
+  background: var(--bg-secondary);
+}
+.cases__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: var(--space-xl);
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+.cases__header-left {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+.cases__filters {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.cases__filter-btn {
+  padding: 0.4rem 1rem;
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  color: var(--text-muted);
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-full);
+  transition: all var(--transition-fast);
+  letter-spacing: 0.03em;
+}
+.cases__filter-btn:hover {
+  color: var(--text-primary);
+  border-color: var(--border-gold);
+}
+.cases__filter-btn.active {
+  color: var(--bg-primary);
+  background: var(--accent-gold);
+  border-color: var(--accent-gold);
+}
+.cases__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+.case-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: all var(--transition-base);
+}
+.case-card:hover {
+  border-color: var(--border-gold);
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-lg), var(--shadow-gold);
+}
+.case-card__image {
+  width: 100%;
+  aspect-ratio: 16/10;
+  overflow: hidden;
+  position: relative;
+}
+.case-card__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-slow);
+}
+.case-card:hover .case-card__image img {
+  transform: scale(1.06);
+}
+.case-card__category {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--bg-primary);
+  background: var(--accent-gold);
+  border-radius: var(--radius-full);
+}
+.case-card__body {
+  padding: 1.5rem;
+}
+.case-card__title {
+  font-family: var(--font-display);
+  font-size: var(--fs-h4);
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.4rem;
+  line-height: 1.3;
+}
+.case-card__text {
+  font-size: var(--fs-small);
+  color: var(--text-secondary);
+  line-height: 1.7;
+  margin-bottom: var(--space-sm);
+}
+.case-card__results {
+  display: flex;
+  gap: 1.25rem;
+  padding-top: var(--space-sm);
+  border-top: 1px solid var(--border-subtle);
+}
+.case-card__result-value {
+  font-family: var(--font-display);
+  font-size: var(--fs-h4);
+  font-weight: 700;
+  color: #4ade80;
+  line-height: 1;
+}
+.case-card__result-label {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  margin-top: 0.2rem;
+}
+
+/* ============================================================
+   TESTIMONIALS
+   ============================================================ */
+.testimonials {
+  padding: var(--space-2xl) 0;
+}
+.testimonials__header {
+  text-align: center;
+  margin-bottom: var(--space-xl);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.testimonials__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+.testimonial-card {
+  padding: 2rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-lg);
+  transition: all var(--transition-base);
+  display: flex;
+  flex-direction: column;
+}
+.testimonial-card:hover {
+  border-color: var(--border-gold);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+.testimonial-card__stars {
+  display: flex;
+  gap: 0.2rem;
+  color: var(--accent-gold);
+  font-size: 0.85rem;
+  margin-bottom: var(--space-sm);
+}
+.testimonial-card__quote {
+  font-size: var(--fs-body);
+  color: var(--text-secondary);
+  line-height: 1.8;
+  font-style: italic;
+  flex-grow: 1;
+  margin-bottom: var(--space-md);
+  position: relative;
+}
+.testimonial-card__quote::before {
+  content: '\201C';
+  font-family: var(--font-display);
+  font-size: 3rem;
+  color: var(--accent-gold);
+  opacity: 0.25;
+  position: absolute;
+  top: -1rem;
+  left: -0.5rem;
+  line-height: 1;
+}
+.testimonial-card__author {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-top: var(--space-sm);
+  border-top: 1px solid var(--border-subtle);
+}
+.testimonial-card__avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--border-subtle);
+}
+.testimonial-card__name {
+  font-size: var(--fs-small);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.testimonial-card__role {
+  font-size: var(--fs-caption);
+  color: var(--text-muted);
+}
+
+/* ============================================================
+   CONTACT / MULTI-STEP FORM
+   ============================================================ */
+.contact {
+  padding: var(--space-2xl) 0;
+  background: var(--bg-secondary);
+}
+.contact__grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: var(--space-xl);
+  align-items: start;
+}
+.contact__info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+.contact__info-item {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+.contact__info-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-md);
+  background: var(--accent-gold-subtle);
+  border: 1px solid var(--border-gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-gold);
+  flex-shrink: 0;
+}
+.contact__info-label {
+  font-size: var(--fs-caption);
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.2rem;
+}
+.contact__info-value {
+  font-size: var(--fs-body);
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+/* Form Card */
+.form-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-lg);
+  padding: 2.5rem;
+  position: relative;
+  overflow: hidden;
+}
+.form-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent-gold), var(--accent-gold-dark), var(--accent-gold));
+}
+.form-steps-indicator {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: var(--space-lg);
+}
+.form-step-dot {
+  flex: 1;
+  height: 3px;
+  background: var(--charcoal-light);
+  border-radius: 2px;
+  transition: background var(--transition-base);
+}
+.form-step-dot.active {
+  background: var(--accent-gold);
+}
+.form-step-dot.completed {
+  background: var(--accent-gold-dark);
+}
+.form-step {
+  display: none;
+}
+.form-step.active {
+  display: block;
+  animation: fadeIn 0.4s ease;
+}
+.form-step__title {
+  font-family: var(--font-display);
+  font-size: var(--fs-h3);
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: var(--space-md);
+}
+.form-group {
+  margin-bottom: 1.25rem;
+}
+.form-label {
+  display: block;
+  font-size: var(--fs-small);
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 0.4rem;
+}
+.form-input,
+.form-select,
+.form-textarea {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  color: var(--text-primary);
+  background: var(--bg-tertiary);
+  border: 1.5px solid var(--border-card);
+  border-radius: var(--radius-md);
+  transition: all var(--transition-fast);
+  outline: none;
+}
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+  border-color: var(--accent-gold);
+  box-shadow: 0 0 0 3px var(--accent-gold-subtle);
+}
+.form-input.error,
+.form-select.error,
+.form-textarea.error {
+  border-color: #f87171;
+  box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.1);
+}
+.form-input.success,
+.form-select.success,
+.form-textarea.success {
+  border-color: #4ade80;
+}
+.form-textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+.form-select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%23a8a29e' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L2 5h12z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  padding-right: 2.5rem;
+}
+.form-error {
+  font-size: 0.75rem;
+  color: #f87171;
+  margin-top: 0.3rem;
+  display: none;
+}
+.form-error.visible {
+  display: block;
+  animation: fadeIn 0.2s ease;
+}
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+.form-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: var(--space-md);
+}
+.form-success {
+  display: none;
+  text-align: center;
+  padding: var(--space-xl) var(--space-md);
+}
+.form-success.active {
+  display: block;
+  animation: scaleIn 0.5s ease;
+}
+.form-success__icon {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: rgba(74, 222, 128, 0.1);
+  border: 2px solid #4ade80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  color: #4ade80;
+  margin-inline: auto;
+  margin-bottom: var(--space-md);
+}
+
+/* ============================================================
+   FOOTER — 4-COLUMN INTERACTIVE
+   ============================================================ */
+.footer {
+  padding: var(--space-xl) 0 0;
+  background: var(--charcoal-deep);
+  border-top: 1px solid var(--border-subtle);
+}
+.footer__grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: var(--space-xl);
+  padding-bottom: var(--space-xl);
+}
+.footer__brand-desc {
+  font-size: var(--fs-small);
+  color: var(--text-muted);
+  line-height: 1.8;
+  margin-top: var(--space-sm);
+  max-width: 320px;
+}
+.footer__social {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: var(--space-md);
+}
+.footer__social-link {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-card);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  transition: all var(--transition-fast);
+}
+.footer__social-link:hover {
+  color: var(--accent-gold);
+  border-color: var(--accent-gold);
+  background: var(--accent-gold-subtle);
+  transform: translateY(-3px);
+}
+.footer__col-title {
+  font-size: var(--fs-small);
+  font-weight: 700;
+  color: var(--text-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: var(--space-sm);
+}
+.footer__links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.footer__link {
+  font-size: var(--fs-small);
+  color: var(--text-muted);
+  transition: all var(--transition-fast);
+  position: relative;
+  padding-left: 0;
+}
+.footer__link:hover {
+  color: var(--accent-gold);
+  padding-left: 6px;
+}
+.footer__link::before {
+  content: '';
+  position: absolute;
+  left: -6px;
+  top: 50%;
+  width: 0;
+  height: 1px;
+  background: var(--accent-gold);
+  transition: width var(--transition-fast);
+}
+.footer__link:hover::before {
+  width: 4px;
+}
+.footer__bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-md) 0;
+  border-top: 1px solid var(--border-subtle);
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+.footer__copyright {
+  font-size: var(--fs-caption);
+  color: var(--text-muted);
+}
+.footer__bottom-links {
+  display: flex;
+  gap: 1.5rem;
+}
+.footer__bottom-link {
+  font-size: var(--fs-caption);
+  color: var(--text-muted);
+  transition: color var(--transition-fast);
+}
+.footer__bottom-link:hover {
+  color: var(--accent-gold);
+}
+
+/* ============================================================
+   TOAST NOTIFICATION
+   ============================================================ */
+.toast-container {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: var(--z-toast);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.5rem;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  font-size: var(--fs-small);
+  color: var(--text-primary);
+  animation: slideInRight 0.4s ease;
+  min-width: 280px;
+  max-width: 400px;
+}
+.toast--success { border-left: 3px solid #4ade80; }
+.toast--error   { border-left: 3px solid #f87171; }
+.toast--info    { border-left: 3px solid var(--accent-gold); }
+.toast__icon { font-size: 1.1rem; flex-shrink: 0; }
+.toast--success .toast__icon { color: #4ade80; }
+.toast--error .toast__icon   { color: #f87171; }
+.toast--info .toast__icon    { color: var(--accent-gold); }
+.toast.removing {
+  animation: slideInRight 0.3s ease reverse forwards;
+}
+
+/* ============================================================
+   BACK TO TOP BUTTON
+   ============================================================ */
+.back-to-top {
+  position: fixed;
+  bottom: 2rem;
+  left: 2rem;
+  width: 46px;
+  height: 46px;
+  border-radius: var(--radius-full);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-card);
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  z-index: var(--z-dropdown);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: all var(--transition-base);
+  box-shadow: var(--shadow-md);
+}
+.back-to-top.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+.back-to-top:hover {
+  color: var(--accent-gold);
+  border-color: var(--border-gold);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-gold);
+}
+
+/* ============================================================
+   RESPONSIVE — BREAKPOINTS
+   ============================================================ */
+
+/* Tablet & below: 1024px */
+@media (max-width: 1024px) {
+  .hero {
+    grid-template-columns: 1fr;
+    min-height: auto;
+    padding-bottom: var(--space-xl);
+  }
+  .hero__visual {
+    display: none;
+  }
+  .hero__content {
+    padding: var(--space-xl) var(--space-md);
+  }
+  .services__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .services__card--featured {
+    grid-column: span 2;
+    grid-row: span 1;
+  }
+  .cases__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .testimonials__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .contact__grid {
+    grid-template-columns: 1fr;
+  }
+  .footer__grid {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-lg);
+  }
+}
+
+/* Mobile: 768px */
+@media (max-width: 768px) {
+  :root {
+    --nav-height: 68px;
+  }
+  .header__nav { display: none; }
+  .header__hamburger { display: flex; }
+  .btn-primary.header__cta { display: none; }
+
+  .hero__metrics {
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+  .about__grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-lg);
+  }
+  .about__image-wrapper {
+    aspect-ratio: 16/10;
+  }
+  .about__stats {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+  }
+  .services__grid {
+    grid-template-columns: 1fr;
+  }
+  .services__card--featured,
+  .services__card--wide {
+    grid-column: span 1;
+  }
+  .cases__grid {
+    grid-template-columns: 1fr;
+  }
+  .testimonials__grid {
+    grid-template-columns: 1fr;
+  }
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+  .footer__grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-lg);
+  }
+  .footer__bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* Small mobile: 480px */
+@media (max-width: 480px) {
+  .about__stats {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+  .about__stat {
+    padding: 0.75rem 0.5rem;
+  }
+  .form-card {
+    padding: 1.5rem;
+  }
+  .cases__header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* 4K / Ultra-wide */
+@media (min-width: 2560px) {
+  :root {
+    --fs-hero: clamp(4rem, 5vw, 8rem);
+    --fs-h1: clamp(3rem, 4vw, 5.5rem);
+    --fs-h2: clamp(2.2rem, 3vw, 4rem);
+    --container-max: 1800px;
+    --container-wide: 2000px;
+    --space-2xl: 14rem;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  html { scroll-behavior: auto; }
+  .ticker__track { animation: none; }
+  .hero__visual-bg { animation: none; }
+}
+
+/* Print */
+@media print {
+  .header, .preloader, .back-to-top, .toast-container, .ticker { display: none; }
+  body { background: #fff; color: #000; }
+  [data-reveal] { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+
+  <!-- ============================================================
+       PRELOADER
+       ============================================================ -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader__ring">
+      <div class="preloader__ring-outer"></div>
+      <div class="preloader__ring-inner"></div>
+      <div class="preloader__glow"></div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       HEADER — GLASSMORPHIC STICKY NAV
+       ============================================================ -->
+  <header class="header" id="header" role="banner">
+    <div class="header__inner">
+      <a href="#hero" class="header__logo" aria-label="Aurum Capital Home">
+        <span class="header__logo-icon">A</span>
+        Aurum Capital
+      </a>
+
+      <nav class="header__nav" role="navigation" aria-label="Main navigation">
+        <a href="#about" class="header__nav-link">About</a>
+        <a href="#services" class="header__nav-link">Services</a>
+        <a href="#process" class="header__nav-link">Process</a>
+        <a href="#cases" class="header__nav-link">Case Studies</a>
+        <a href="#testimonials" class="header__nav-link">Testimonials</a>
+        <a href="#contact" class="header__nav-link">Contact</a>
+      </nav>
+
+      <div class="header__actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+          <i class="fas fa-moon"></i>
+        </button>
+        <a href="#contact" class="btn-primary header__cta">
+          Start Consultation
+          <i class="fas fa-arrow-right"></i>
+        </a>
+        <button class="header__hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Nav Overlay -->
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#process">Process</a>
+    <a href="#cases">Case Studies</a>
+    <a href="#testimonials">Testimonials</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <main id="main-content" role="main">
+
+    <!-- ============================================================
+         HERO — SPLIT-SCREEN LAYOUT
+         ============================================================ -->
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+      <div class="hero__content">
+        <div class="hero__badge">
+          <span class="hero__badge-dot"></span>
+          Institutional-Grade Strategy
+        </div>
+        <h1 class="hero__title" id="hero-title">
+          We Architect<br>
+          <span class="hero__title-accent">Generational</span><br>
+          Wealth
+        </h1>
+        <p class="hero__description">
+          Aurum Capital partners with high-net-worth individuals and family offices to construct resilient, compounding portfolios through institutional research and fiduciary discipline.
+        </p>
+        <div class="hero__actions">
+          <a href="#contact" class="btn-primary btn-primary--lg">
+            Book a Private Briefing
+            <i class="fas fa-arrow-right"></i>
+          </a>
+          <a href="#process" class="btn-outline btn-outline--lg">
+            Our Approach
+          </a>
+        </div>
+        <div class="hero__metrics" data-stagger>
+          <div data-reveal>
+            <div class="hero__metric-value" data-count="14.2">0</div>
+            <div class="hero__metric-label">Billion AUM</div>
+          </div>
+          <div data-reveal>
+            <div class="hero__metric-value" data-count="23">0</div>
+            <div class="hero__metric-label">Years of Excellence</div>
+          </div>
+          <div data-reveal>
+            <div class="hero__metric-value" data-count="98">0</div>
+            <div class="hero__metric-label">% Client Retention</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__visual" aria-hidden="true">
+        <div class="hero__visual-bg"></div>
+        <div class="hero__visual-overlay"></div>
+        <div class="hero__visual-content">
+          <div class="hero__visual-card-title">Portfolio Performance</div>
+          <div class="hero__visual-card-sub">Aurum Balanced Strategy — 5Y</div>
+          <div class="hero__visual-chart">
+            <canvas id="heroChart"></canvas>
+          </div>
+          <div class="hero__visual-stat">
+            <span class="hero__visual-stat-label">Annual Return</span>
+            <span class="hero__visual-stat-value">+18.4%</span>
+          </div>
+          <div class="hero__visual-stat" style="border:none;padding-top:0.5rem">
+            <span class="hero__visual-stat-label">Sharpe Ratio</span>
+            <span class="hero__visual-stat-value--gold">1.87</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         MARQUEE TICKER
+         ============================================================ -->
+    <aside class="ticker" aria-label="Market ticker">
+      <div class="ticker__track" id="tickerTrack">
+        <!-- Filled by JS -->
+      </div>
+    </aside>
+
+    <!-- ============================================================
+         ABOUT
+         ============================================================ -->
+    <section class="about" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <div class="about__grid">
+          <div class="about__image-wrapper" data-reveal="left">
+            <img src="https://picsum.photos/seed/aurum-office-luxury/800/1000.jpg" alt="Aurum Capital office interior" loading="lazy">
+            <div class="about__image-accent"></div>
+          </div>
+          <div class="about__content" data-reveal="right">
+            <span class="section-label">Who We Are</span>
+            <h2 class="section-title" id="about-title">Built on Conviction,<br>Not Consensus</h2>
+            <p class="section-desc">
+              Founded in 2001, Aurum Capital operates at the intersection of rigorous fundamental analysis and macro-aware positioning. We do not chase trends — we identify structural advantages and compound them over decades.
+            </p>
+            <p class="section-desc">
+              Our team of 42 investment professionals brings combined experience from Goldman Sachs, BlackRock, Bridgewater, and sovereign wealth funds. Every recommendation passes through our proprietary Risk Architecture framework before reaching a single client portfolio.
+            </p>
+            <div class="about__stats" data-stagger>
+              <div class="about__stat" data-reveal>
+                <div class="about__stat-number" data-count="42">0</div>
+                <div class="about__stat-text">Analysts</div>
+              </div>
+              <div class="about__stat" data-reveal>
+                <div class="about__stat-number" data-count="380">0</div>
+                <div class="about__stat-text">Families</div>
+              </div>
+              <div class="about__stat" data-reveal>
+                <div class="about__stat-number" data-count="16">0</div>
+                <div class="about__stat-text">Global Offices</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SERVICES — BENTO GRID
+         ============================================================ -->
+    <section class="services" id="services" aria-labelledby="services-title">
+      <div class="container">
+        <div class="services__header" data-reveal>
+          <span class="section-label">What We Do</span>
+          <h2 class="section-title" id="services-title">Comprehensive Wealth<br>Architecture</h2>
+          <p class="section-desc" style="text-align:center">
+            Six integrated disciplines, one unified strategy. Each service layer reinforces the others to create portfolios greater than the sum of their parts.
+          </p>
+        </div>
+        <div class="services__grid" data-stagger>
+          <article class="services__card services__card--featured" data-reveal>
+            <div class="services__card-icon"><i class="fas fa-chart-line"></i></div>
+            <h3 class="services__card-title">Portfolio Construction</h3>
+            <p class="services__card-text">
+              Multi-asset portfolio design using our proprietary Factor Overlay Model. We blend value, momentum, quality, and low-volatility factors across 14 asset classes, dynamically rebalanced against macro regime shifts. Every allocation is stress-tested across 10,000+ simulated scenarios.
+            </p>
+            <a href="#contact" class="services__card-link">Explore Strategy <i class="fas fa-arrow-right"></i></a>
+          </article>
+          <article class="services__card" data-reveal>
+            <div class="services__card-icon"><i class="fas fa-shield-halved"></i></div>
+            <h3 class="services__card-title">Risk Governance</h3>
+            <p class="services__card-text">
+              Continuous VaR monitoring, tail-risk hedging, and drawdown containment protocols.
+            </p>
+            <a href="#contact" class="services__card-link">Learn More <i class="fas fa-arrow-right"></i></a>
+          </article>
+          <article class="services__card" data-reveal>
+            <div class="services__card-icon"><i class="fas fa-building-columns"></i></div>
+            <h3 class="services__card-title">Private Equity</h3>
+            <p class="services__card-text">
+              Access co-investment opportunities alongside top-decile GPs across buyout, growth, and venture.
+            </p>
+            <a href="#contact" class="services__card-link">Learn More <i class="fas fa-arrow-right"></i></a>
+          </article>
+          <article class="services__card services__card--wide" data-reveal>
+            <div class="services__card-icon"><i class="fas fa-earth-americas"></i></div>
+            <h3 class="services__card-title">Global Macro Research</h3>
+            <p class="services__card-text">
+              Daily thematic research covering FX, rates, commodities, and geopolitical risk vectors. Our 12-person macro team publishes actionable signals updated in real-time across time zones, integrated directly into portfolio positioning.
+            </p>
+            <a href="#contact" class="services__card-link">View Research <i class="fas fa-arrow-right"></i></a>
+          </article>
+          <article class="services__card" data-reveal>
+            <div class="services__card-icon"><i class="fas fa-landmark"></i></div>
+            <h3 class="services__card-title">Tax Optimization</h3>
+            <p class="services__card-text">
+              Cross-jurisdictional tax architecture for multinational holdings and expatriate families.
+            </p>
+            <a href="#contact" class="services__card-link">Learn More <i class="fas fa-arrow-right"></i></a>
+          </article>
+          <article class="services__card" data-reveal>
+            <div class="services__card-icon"><i class="fas fa-users"></i></div>
+            <h3 class="services__card-title">Family Governance</h3>
+            <p class="services__card-text">
+              Constitution drafting, next-gen education, and succession planning for enduring family wealth.
+            </p>
+            <a href="#contact" class="services__card-link">Learn More <i class="fas fa-arrow-right"></i></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         PROCESS — VERTICAL TIMELINE
+         ============================================================ -->
+    <section class="process" id="process" aria-labelledby="process-title">
+      <div class="container">
+        <div class="process__header" data-reveal>
+          <span class="section-label">Our Process</span>
+          <h2 class="section-title" id="process-title">From Discovery<br>to Deployment</h2>
+          <p class="section-desc" style="text-align:center">
+            A rigorous five-phase engagement methodology ensures every client receives a strategy calibrated to their unique circumstances, risk temperament, and legacy objectives.
+          </p>
+        </div>
+        <div class="process__timeline" id="processTimeline">
+          <div class="process__line">
+            <div class="process__line-fill" id="timelineFill"></div>
+          </div>
+          <div class="process__step" data-reveal>
+            <div class="process__dot"><div class="process__dot-inner"></div></div>
+            <div class="process__step-number">Phase 01</div>
+            <h3 class="process__step-title">Deep Discovery</h3>
+            <p class="process__step-text">Comprehensive intake covering financial topology, liability mapping, family dynamics, philanthropic intent, and long-term legacy vision. Typically spans 3-4 structured sessions.</p>
+          </div>
+          <div class="process__step" data-reveal>
+            <div class="process__dot"><div class="process__dot-inner"></div></div>
+            <div class="process__step-number">Phase 02</div>
+            <h3 class="process__step-title">Risk Architecture</h3>
+            <p class="process__step-text">We model your personal risk capacity — not generic questionnaires. Factor analysis, correlation stress testing, and scenario simulation produce your bespoke risk budget.</p>
+          </div>
+          <div class="process__step" data-reveal>
+            <div class="process__dot"><div class="process__dot-inner"></div></div>
+            <div class="process__step-number">Phase 03</div>
+            <h3 class="process__step-title">Strategy Design</h3>
+            <p class="process__step-text">Our investment committee constructs a multi-asset allocation integrating our macro outlook, your risk budget, tax considerations, and liquidity requirements into a unified Investment Policy Statement.</p>
+          </div>
+          <div class="process__step" data-reveal>
+            <div class="process__dot"><div class="process__dot-inner"></div></div>
+            <div class="process__step-number">Phase 04</div>
+            <h3 class="process__step-title">Execution & Onboarding</h3>
+            <p class="process__step-text">Phased implementation using algorithmic execution to minimize market impact. Custodian setup, document execution, and reporting infrastructure deployed within 10 business days.</p>
+          </div>
+          <div class="process__step" data-reveal>
+            <div class="process__dot"><div class="process__dot-inner"></div></div>
+            <div class="process__step-number">Phase 05</div>
+            <h3 class="process__step-title">Ongoing Stewardship</h3>
+            <p class="process__step-text">Quarterly performance reviews, real-time portfolio monitoring, annual IPS recalibration, and continuous tax-loss harvesting. Your dedicated relationship partner is available 365 days a year.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         CASE STUDIES — DYNAMIC CARDS
+         ============================================================ -->
+    <section class="cases" id="cases" aria-labelledby="cases-title">
+      <div class="container">
+        <div class="cases__header" data-reveal>
+          <div class="cases__header-left">
+            <span class="section-label">Proven Results</span>
+            <h2 class="section-title" id="cases-title">Case Studies</h2>
+          </div>
+          <div class="cases__filters" id="caseFilters" role="tablist" aria-label="Filter case studies">
+            <!-- Filled by JS -->
+          </div>
+        </div>
+        <div class="cases__grid" id="casesGrid" data-stagger>
+          <!-- Filled dynamically by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         TESTIMONIALS
+         ============================================================ -->
+    <section class="testimonials" id="testimonials" aria-labelledby="testimonials-title">
+      <div class="container">
+        <div class="testimonials__header" data-reveal>
+          <span class="section-label">Client Voices</span>
+          <h2 class="section-title" id="testimonials-title">Trusted by Those<br>Who Demand Excellence</h2>
+        </div>
+        <div class="testimonials__grid" id="testimonialsGrid" data-stagger>
+          <!-- Filled by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         CONTACT — MULTI-STEP FORM
+         ============================================================ -->
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="contact__grid">
+          <div class="contact__info" data-reveal="left">
+            <div>
+              <span class="section-label">Get in Touch</span>
+              <h2 class="section-title" id="contact-title">Begin the<br>Conversation</h2>
+              <p class="section-desc">
+                Every engagement starts with a confidential 45-minute briefing. No obligation, no pitch — just a clear-eyed assessment of where you stand and what's possible.
+              </p>
+            </div>
+            <div class="contact__info-item">
+              <div class="contact__info-icon"><i class="fas fa-location-dot"></i></div>
+              <div>
+                <div class="contact__info-label">Headquarters</div>
+                <div class="contact__info-value">One Crown Place, London EC2A 4AJ</div>
+              </div>
+            </div>
+            <div class="contact__info-item">
+              <div class="contact__info-icon"><i class="fas fa-phone"></i></div>
+              <div>
+                <div class="contact__info-label">Private Line</div>
+                <div class="contact__info-value">+44 (0)20 7946 0958</div>
+              </div>
+            </div>
+            <div class="contact__info-item">
+              <div class="contact__info-icon"><i class="fas fa-envelope"></i></div>
+              <div>
+                <div class="contact__info-label">Email</div>
+                <div class="contact__info-value">enquiries@aurumcapital.com</div>
+              </div>
+            </div>
+            <div class="contact__info-item">
+              <div class="contact__info-icon"><i class="fas fa-clock"></i></div>
+              <div>
+                <div class="contact__info-label">Availability</div>
+                <div class="contact__info-value">Monday — Friday, 08:00 — 19:00 GMT</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-card" data-reveal="right">
+            <div class="form-steps-indicator" id="formStepsIndicator">
+              <div class="form-step-dot active"></div>
+              <div class="form-step-dot"></div>
+              <div class="form-step-dot"></div>
+            </div>
+
+            <!-- Step 1: Personal -->
+            <div class="form-step active" id="formStep1" data-step="1">
+              <h3 class="form-step__title">Personal Details</h3>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="firstName">First Name *</label>
+                  <input class="form-input" type="text" id="firstName" name="firstName" placeholder="Alexander" autocomplete="given-name" required>
+                  <div class="form-error" id="firstNameError">First name is required</div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="lastName">Last Name *</label>
+                  <input class="form-input" type="text" id="lastName" name="lastName" placeholder="Worthington" autocomplete="family-name" required>
+                  <div class="form-error" id="lastNameError">Last name is required</div>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="email">Email Address *</label>
+                <input class="form-input" type="email" id="email" name="email" placeholder="alex@familyoffice.com" autocomplete="email" required>
+                <div class="form-error" id="emailError">Please enter a valid email</div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="phone">Phone Number</label>
+                <input class="form-input" type="tel" id="phone" name="phone" placeholder="+44 7700 900000" autocomplete="tel">
+              </div>
+              <div class="form-actions">
+                <span></span>
+                <button type="button" class="btn-primary" onclick="FormController.nextStep()">
+                  Continue <i class="fas fa-arrow-right"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Step 2: Financial -->
+            <div class="form-step" id="formStep2" data-step="2">
+              <h3 class="form-step__title">Financial Profile</h3>
+              <div class="form-group">
+                <label class="form-label" for="investRange">Investment Range *</label>
+                <select class="form-select" id="investRange" name="investRange" required>
+                  <option value="" disabled selected>Select your range</option>
+                  <option value="1-5m">$1M — $5M</option>
+                  <option value="5-25m">$5M — $25M</option>
+                  <option value="25-100m">$25M — $100M</option>
+                  <option value="100m+">$100M+</option>
+                </select>
+                <div class="form-error" id="investRangeError">Please select an investment range</div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="investHorizon">Investment Horizon *</label>
+                <select class="form-select" id="investHorizon" name="investHorizon" required>
+                  <option value="" disabled selected>Select your horizon</option>
+                  <option value="1-3y">1 — 3 Years</option>
+                  <option value="3-7y">3 — 7 Years</option>
+                  <option value="7-15y">7 — 15 Years</option>
+                  <option value="15y+">15+ Years / Generational</option>
+                </select>
+                <div class="form-error" id="investHorizonError">Please select an investment horizon</div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="riskTolerance">Risk Tolerance *</label>
+                <select class="form-select" id="riskTolerance" name="riskTolerance" required>
+                  <option value="" disabled selected>Select your tolerance</option>
+                  <option value="conservative">Conservative — Capital preservation first</option>
+                  <option value="balanced">Balanced — Growth with moderate risk</option>
+                  <option value="growth">Growth — Higher returns, higher volatility</option>
+                  <option value="aggressive">Aggressive — Maximum growth orientation</option>
+                </select>
+                <div class="form-error" id="riskToleranceError">Please select your risk tolerance</div>
+              </div>
+              <div class="form-actions">
+                <button type="button" class="btn-outline" onclick="FormController.prevStep()">
+                  <i class="fas fa-arrow-left"></i> Back
+                </button>
+                <button type="button" class="btn-primary" onclick="FormController.nextStep()">
+                  Continue <i class="fas fa-arrow-right"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Step 3: Message -->
+            <div class="form-step" id="formStep3" data-step="3">
+              <h3 class="form-step__title">Your Objectives</h3>
+              <div class="form-group">
+                <label class="form-label" for="interests">Areas of Interest</label>
+                <select class="form-select" id="interests" name="interests">
+                  <option value="" disabled selected>Select primary interest</option>
+                  <option value="portfolio">Portfolio Construction</option>
+                  <option value="pe">Private Equity Access</option>
+                  <option value="tax">Tax Optimization</option>
+                  <option value="governance">Family Governance</option>
+                  <option value="comprehensive">Comprehensive (All Services)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="message">Tell Us More</label>
+                <textarea class="form-textarea" id="message" name="message" placeholder="Describe your current situation, goals, and any specific questions..."></textarea>
+              </div>
+              <div class="form-actions">
+                <button type="button" class="btn-outline" onclick="FormController.prevStep()">
+                  <i class="fas fa-arrow-left"></i> Back
+                </button>
+                <button type="button" class="btn-primary" onclick="FormController.submit()">
+                  Submit Request <i class="fas fa-paper-plane"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Success State -->
+            <div class="form-success" id="formSuccess">
+              <div class="form-success__icon"><i class="fas fa-check"></i></div>
+              <h3 class="form-step__title">Request Received</h3>
+              <p class="section-desc" style="margin-inline:auto">
+                Thank you. A senior partner will contact you within 24 hours to schedule your confidential briefing.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================================
+       FOOTER — 4-COLUMN
+       ============================================================ -->
+  <footer class="footer" id="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <a href="#hero" class="header__logo" style="margin-bottom:0.5rem">
+            <span class="header__logo-icon">A</span>
+            Aurum Capital
+          </a>
+          <p class="footer__brand-desc">
+            Institutional-grade wealth management for families who think in generations, not quarters. Authorized and regulated by the Financial Conduct Authority.
+          </p>
+          <div class="footer__social">
+            <a href="#" class="footer__social-link" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" class="footer__social-link" aria-label="Twitter / X"><i class="fab fa-x-twitter"></i></a>
+            <a href="#" class="footer__social-link" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            <a href="#" class="footer__social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+        <div>
+          <h4 class="footer__col-title">Services</h4>
+          <ul class="footer__links">
+            <li><a href="#services" class="footer__link">Portfolio Construction</a></li>
+            <li><a href="#services" class="footer__link">Risk Governance</a></li>
+            <li><a href="#services" class="footer__link">Private Equity</a></li>
+            <li><a href="#services" class="footer__link">Macro Research</a></li>
+            <li><a href="#services" class="footer__link">Tax Optimization</a></li>
+            <li><a href="#services" class="footer__link">Family Governance</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer__col-title">Company</h4>
+          <ul class="footer__links">
+            <li><a href="#about" class="footer__link">About Us</a></li>
+            <li><a href="#cases" class="footer__link">Case Studies</a></li>
+            <li><a href="#" class="footer__link">Leadership Team</a></li>
+            <li><a href="#" class="footer__link">Careers</a></li>
+            <li><a href="#" class="footer__link">Media & Press</a></li>
+            <li><a href="#contact" class="footer__link">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer__col-title">Resources</h4>
+          <ul class="footer__links">
+            <li><a href="#" class="footer__link">Market Insights</a></li>
+            <li><a href="#" class="footer__link">Quarterly Letters</a></li>
+            <li><a href="#" class="footer__link">White Papers</a></li>
+            <li><a href="#" class="footer__link">Regulatory Filings</a></li>
+            <li><a href="#" class="footer__link">Client Portal</a></li>
+            <li><a href="#" class="footer__link">FAQ</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p class="footer__copyright">&copy; 2024 Aurum Capital Partners Ltd. All rights reserved. FCA Reference: 789456.</p>
+        <div class="footer__bottom-links">
+          <a href="#" class="footer__bottom-link">Privacy Policy</a>
+          <a href="#" class="footer__bottom-link">Terms of Service</a>
+          <a href="#" class="footer__bottom-link">Cookie Settings</a>
+          <a href="#" class="footer__bottom-link">Disclosures</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <!-- Back to Top -->
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+<script>
+/* ============================================================
+   MODULE: Utility Functions
+   — Debounce, Throttle, DOM helpers, safe selectors
+   ============================================================ */
+const Utils = (() => {
+  /**
+   * Debounce — delays execution until after `wait` ms of inactivity
+   * @param {Function} fn
+   * @param {number} wait — milliseconds
+   * @returns {Function}
+   */
+  function debounce(fn, wait = 150) {
+    let timer = null;
+    return function (...args) {
+      clearTimeout(timer);
+      timer = setTimeout(() => fn.apply(this, args), wait);
+    };
+  }
+
+  /**
+   * Throttle — ensures fn runs at most once every `limit` ms
+   * @param {Function} fn
+   * @param {number} limit — milliseconds
+   * @returns {Function}
+   */
+  function throttle(fn, limit = 100) {
+    let inThrottle = false;
+    let lastArgs = null;
+    return function (...args) {
+      lastArgs = args;
+      if (!inThrottle) {
+        fn.apply(this, lastArgs);
+        inThrottle = true;
+        setTimeout(() => {
+          inThrottle = false;
+          if (lastArgs) fn.apply(this, lastArgs);
+        }, limit);
+      }
+    };
+  }
+
+  /**
+   * Safe querySelector — returns null-safe element
+   */
+  function $(selector, parent = document) {
+    return parent.querySelector(selector) || null;
+  }
+
+  /**
+   * Safe querySelectorAll — returns array
+   */
+  function $$(selector, parent = document) {
+    return Array.from(parent.querySelectorAll(selector));
+  }
+
+  /**
+   * Create element with attributes and children
+   */
+  function createElement(tag, attrs = {}, children = []) {
+    const el = document.createElement(tag);
+    Object.entries(attrs).forEach(([key, val]) => {
+      if (key === 'className') el.className = val;
+      else if (key === 'innerHTML') el.innerHTML = val;
+      else if (key === 'textContent') el.textContent = val;
+      else if (key.startsWith('data-')) el.setAttribute(key, val);
+      else if (key.startsWith('aria-')) el.setAttribute(key, val);
+      else el.setAttribute(key, val);
+    });
+    children.forEach(child => {
+      if (typeof child === 'string') el.appendChild(document.createTextNode(child));
+      else if (child instanceof Node) el.appendChild(child);
+    });
+    return el;
+  }
+
+  /**
+   * Animate a number counting up
+   */
+  function animateCount(el, target, duration = 2000, suffix = '') {
+    const isFloat = String(target).includes('.');
+    const start = 0;
+    const startTime = performance.now();
+
+    function tick(now) {
+      const elapsed = now - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      // Ease out cubic
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const current = start + (target - start) * eased;
+      el.textContent = isFloat ? current.toFixed(1) + suffix : Math.round(current) + suffix;
+      if (progress < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  return { debounce, throttle, $, $$, createElement, animateCount };
+})();
+
+
+/* ============================================================
+   MODULE: State Manager
+   — Vanilla JS reactive state store with pub/sub
+   ============================================================ */
+const StateManager = (() => {
+  /* Internal state store */
+  let _state = {
+    theme: 'dark',
+    currentFormStep: 1,
+    activeCaseFilter: 'all',
+    mobileMenuOpen: false,
+    scrollY: 0,
+  };
+
+  /* Subscriber registry: { key: [callback, ...] } */
+  const _subscribers = {};
+
+  /**
+   * Get current state (shallow clone for safety)
+   */
+  function getState() {
+    return { ..._state };
+  }
+
+  /**
+   * Update state and notify subscribers
+   * @param {Object} updates — partial state to merge
+   */
+  function setState(updates) {
+    const prev = { ..._state };
+    Object.assign(_state, updates);
+    // Notify subscribers for each changed key
+    Object.keys(updates).forEach(key => {
+      if (_subscribers[key] && prev[key] !== _state[key]) {
+        _subscribers[key].forEach(cb => cb(_state[key], prev[key]));
+      }
+    });
+  }
+
+  /**
+   * Subscribe to state changes
+   * @param {string} key — state property to watch
+   * @param {Function} callback — (newValue, oldValue) => void
+   * @returns {Function} unsubscribe function
+   */
+  function subscribe(key, callback) {
+    if (!_subscribers[key]) _subscribers[key] = [];
+    _subscribers[key].push(callback);
+    // Return unsubscribe function
+    return () => {
+      _subscribers[key] = _subscribers[key].filter(cb => cb !== callback);
+    };
+  }
+
+  /**
+   * Persist theme to localStorage
+   */
+  function persistTheme(theme) {
+    try { localStorage.setItem('aurum-theme', theme); } catch (e) { /* noop */ }
+  }
+
+  function loadPersistedTheme() {
+    try { return localStorage.getItem('aurum-theme') || 'dark'; } catch (e) { return 'dark'; }
+  }
+
+  return { getState, setState, subscribe, persistTheme, loadPersistedTheme };
+})();
+
+
+/* ============================================================
+   MODULE: Theme Controller
+   — Manages dark/light mode toggle + icon swap
+   ============================================================ */
+const ThemeController = (() => {
+  let _toggleBtn = null;
+
+  function init() {
+    _toggleBtn = Utils.$('#themeToggle');
+    // Load saved theme
+    const saved = StateManager.loadPersistedTheme();
+    applyTheme(saved, false);
+    // Listen to state changes
+    StateManager.subscribe('theme', (newTheme) => {
+      applyTheme(newTheme, true);
+    });
+    // Click handler
+    if (_toggleBtn) {
+      _toggleBtn.addEventListener('click', () => {
+        const current = StateManager.getState().theme;
+        const next = current === 'dark' ? 'light' : 'dark';
+        StateManager.setState({ theme: next });
+        StateManager.persistTheme(next);
+      });
+    }
+  }
+
+  function applyTheme(theme, animate = true) {
+    document.documentElement.setAttribute('data-theme', theme);
+    if (_toggleBtn) {
+      const icon = Utils.$('i', _toggleBtn);
+      if (icon) {
+        icon.className = theme === 'dark' ? 'fas fa-moon' : 'fas fa-sun';
+      }
+    }
+    // Redraw hero chart if exists
+    if (typeof HeroChart !== 'undefined' && HeroChart.redraw) {
+      setTimeout(() => HeroChart.redraw(), 100);
+    }
+  }
+
+  return { init, applyTheme };
+})();
+
+
+/* ============================================================
+   MODULE: Preloader
+   — Fades out the loading ring after page load
+   ============================================================ */
+const Preloader = (() => {
+  function init() {
+    const el = Utils.$('#preloader');
+    if (!el) return;
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        el.classList.add('hidden');
+        // Remove from DOM after transition
+        setTimeout(() => el.remove(), 700);
+      }, 800);
+    });
+    // Failsafe: hide after 4s even if load event is slow
+    setTimeout(() => {
+      if (el && !el.classList.contains('hidden')) {
+        el.classList.add('hidden');
+        setTimeout(() => el.remove(), 700);
+      }
+    }, 4000);
+  }
+  return { init };
+})();
+
+
+/* ============================================================
+   MODULE: Scroll Controller
+   — Header glass effect, back-to-top, active nav link
+   ============================================================ */
+const ScrollController = (() => {
+  function init() {
+    const header = Utils.$('#header');
+    const backToTop = Utils.$('#backToTop');
+    const navLinks = Utils.$$('.header__nav-link');
+    const sections = Utils.$$('section[id]');
+
+    // Throttled scroll handler
+    const handleScroll = Utils.throttle(() => {
+      const y = window.scrollY;
+      StateManager.setState({ scrollY: y });
+
+      // Header glass effect
+      if (header) {
+        header.classList.toggle('scrolled', y > 50);
+      }
+
+      // Back to top visibility
+      if (backToTop) {
+        backToTop.classList.toggle('visible', y > 600);
+      }
+
+      // Active nav link based on scroll position
+      let currentId = '';
+      sections.forEach(sec => {
+        const top = sec.offsetTop - 120;
+        if (y >= top) currentId = sec.id;
+      });
+      navLinks.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === '#' + currentId);
+      });
+    }, 80);
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll(); // Initial check
+
+    // Back to top click
+    if (backToTop) {
+      backToTop.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+  }
+  return { init };
+})();
+
+
+/* ============================================================
+   MODULE: Mobile Menu
+   — Hamburger toggle + overlay navigation
+   ============================================================ */
+const MobileMenu = (() => {
+  function init() {
+    const hamburger = Utils.$('#hamburger');
+    const mobileNav = Utils.$('#mobileNav');
+    const mobileLinks = Utils.$$('.mobile-nav a');
+    if (!hamburger || !mobileNav) return;
+
+    function toggle() {
+      const isOpen = StateManager.getState().mobileMenuOpen;
+      StateManager.setState({ mobileMenuOpen: !isOpen });
+    }
+
+    StateManager.subscribe('mobileMenuOpen', (isOpen) => {
+      hamburger.classList.toggle('open', isOpen);
+      mobileNav.classList.toggle('open', isOpen);
+      hamburger.setAttribute('aria-expanded', String(isOpen));
+      document.body.style.overflow = isOpen ? 'hidden' : '';
+    });
+
+    hamburger.addEventListener('click', toggle);
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        if (StateManager.getState().mobileMenuOpen) toggle();
+      });
+    });
+
+    // Close on Escape
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && StateManager.getState().mobileMenuOpen) toggle();
+    });
+  }
+  return { init };
+})();
+
+
+/* ============================================================
+   MODULE: Reveal on Scroll (Intersection Observer)
+   — Triggers CSS animations when elements enter viewport
+   ============================================================ */
+const RevealObserver = (() => {
+  let _observer = null;
+
+  function init() {
+    const elements = Utils.$$('[data-reveal]');
+    if (!elements.length) return;
+
+    _observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('revealed');
+          _observer.unobserve(entry.target);
+          // Trigger count-up if element has data-count
+          const countEl = Utils.$('[data-count]', entry.target);
+          if (countEl && !countEl.dataset.counted) {
+            countEl.dataset.counted = 'true';
+            const target = parseFloat(countEl.dataset.count);
+            const suffix = countEl.closest('.hero__metric-value') ? '' :
+                           countEl.closest('.about__stat-number') ? '+' : '';
+            Utils.animateCount(countEl, target, 2000, suffix);
+          }
+        }
+      });
+    }, {
+      threshold: 0.15,
+      rootMargin: '0px 0px -60px 0px'
+    });
+
+    elements.forEach(el => _observer.observe(el));
+  }
+
+  function destroy() {
+    if (_observer) _observer.disconnect();
+  }
+
+  return { init, destroy };
+})();
+
+
+/* ============================================================
+   MODULE: Timeline Scroll Animation
+   — Fills the timeline line and activates steps on scroll
+   ============================================================ */
+const TimelineController = (() => {
+  function init() {
+    const timeline = Utils.$('#processTimeline');
+    const fill = Utils.$('#timelineFill');
+    const steps = Utils.$$('.process__step');
+    if (!timeline || !fill || !steps.length) return;
+
+    const updateTimeline = Utils.throttle(() => {
+      const rect = timeline.getBoundingClientRect();
+      const timelineTop = rect.top;
+      const timelineHeight = rect.height;
+      const windowHeight = window.innerHeight;
+
+      // Calculate how far through the timeline we've scrolled
+      const scrolled = Math.max(0, Math.min(1,
+        (windowHeight * 0.6 - timelineTop) / timelineHeight
+      ));
+      fill.style.height = (scrolled * 100) + '%';
+
+      // Activate steps based on scroll position
+      steps.forEach((step, i) => {
+        const stepRect = step.getBoundingClientRect();
+        const stepMid = stepRect.top + stepRect.height * 0.3;
+        const isActive = stepMid < windowHeight * 0.75;
+        step.classList.toggle('active', isActive);
+      });
+    }, 60);
+
+    window.addEventListener('scroll', updateTimeline, { passive: true });
+    updateTimeline();
+  }
+  return { init };
+})();
+
+
+/* ============================================================
+   MODULE: Hero Chart (Canvas Mini Chart)
+   — Draws a sparkline-style performance line
+   ============================================================ */
+const HeroChart = (() => {
+  let _canvas = null;
+  let _ctx = null;
+
+  /* Mock performance data — 60 monthly data points */
+  const _data = [
+    100, 102, 99, 103, 107, 105, 110, 108, 112, 115,
+    113, 118, 122, 119, 124, 128, 126, 131, 135, 133,
+    138, 142, 140, 145, 150, 148, 153, 158, 155, 160,
+    164, 161, 166, 170, 168, 173, 178, 175, 180, 185,
+    182, 188, 192, 190, 195, 200, 198, 203, 208, 205,
+    210, 215, 213, 218, 222, 220, 225, 230, 228, 233
+  ];
+
+  function init() {
+    _canvas = Utils.$('#heroChart');
+    if (!_canvas) return;
+    _ctx = _canvas.getContext('2d');
+    draw();
+  }
+
+  function draw() {
+    if (!_canvas || !_ctx) return;
+    const dpr = window.devicePixelRatio || 1;
+    const rect = _canvas.parentElement.getBoundingClientRect();
+    const w = rect.width;
+    const h = rect.height;
+    _canvas.width = w * dpr;
+    _canvas.height = h * dpr;
+    _canvas.style.width = w + 'px';
+    _canvas.style.height = h + 'px';
+    _ctx.scale(dpr, dpr);
+
+    const isDark = StateManager.getState().theme === 'dark';
+    const lineColor = '#d4a843';
+    const fillTop = isDark ? 'rgba(212,168,67,0.15)' : 'rgba(176,137,48,0.12)';
+    const fillBottom = isDark ? 'rgba(212,168,67,0)' : 'rgba(176,137,48,0)';
+    const gridColor = isDark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.04)';
+
+    const min = Math.min(..._data) - 5;
+    const max = Math.max(..._data) + 5;
+    const range = max - min;
+    const stepX = w / (_data.length - 1);
+    const padding = 4;
+
+    // Clear
+    _ctx.clearRect(0, 0, w, h);
+
+    // Grid lines
+    _ctx.strokeStyle = gridColor;
+    _ctx.lineWidth = 1;
+    for (let i = 0; i < 5; i++) {
+      const y = padding + ((h - padding * 2) / 4) * i;
+      _ctx.beginPath();
+      _ctx.moveTo(0, y);
+      _ctx.lineTo(w, y);
+      _ctx.stroke();
+    }
+
+    // Build points
+    const points = _data.map((val, i) => ({
+      x: i * stepX,
+      y: padding + (1 - (val - min) / range) * (h - padding * 2)
+    }));
+
+    // Fill gradient
+    const gradient = _ctx.createLinearGradient(0, 0, 0, h);
+    gradient.addColorStop(0, fillTop);
+    gradient.addColorStop(1, fillBottom);
+
+    _ctx.beginPath();
+    _ctx.moveTo(points[0].x, points[0].y);
+    for (let i = 1; i < points.length; i++) {
+      const cp1x = (points[i - 1].x + points[i].x) / 2;
+      const cp1y = points[i - 1].y;
+      const cp2x = (points[i - 1].x + points[i].x) / 2;
+      const cp2y = points[i].y;
+      _ctx.bezierCurveTo(cp1x, cp1y, cp2x, cp2y, points[i].x, points[i].y);
+    }
+    _ctx.lineTo(w, h);
+    _ctx.lineTo(0, h);
+    _ctx.closePath();
+    _ctx.fillStyle = gradient;
+    _ctx.fill();
+
+    // Line
+    _ctx.beginPath();
+    _ctx.moveTo(points[0].x, points[0].y);
+    for (let i = 1; i < points.length; i++) {
+      const cp1x = (points[i - 1].x + points[i].x) / 2;
+      const cp1y = points[i - 1].y;
+      const cp2x = (points[i - 1].x + points[i].x) / 2;
+      const cp2y = points[i].y;
+      _ctx.bezierCurveTo(cp1x, cp1y, cp2x, cp2y, points[i].x, points[i].y);
+    }
+    _ctx.strokeStyle = lineColor;
+    _ctx.lineWidth = 2;
+    _ctx.stroke();
+
+    // End dot
+    const lastPt = points[points.length - 1];
+    _ctx.beginPath();
+    _ctx.arc(lastPt.x, lastPt.y, 4, 0, Math.PI * 2);
+    _ctx.fillStyle = lineColor;
+    _ctx.fill();
+    _ctx.beginPath();
+    _ctx.arc(lastPt.x, lastPt.y, 7, 0, Math.PI * 2);
+    _ctx.strokeStyle = isDark ? 'rgba(212,168,67,0.3)' : 'rgba(176,137,48,0.3)';
+    _ctx.lineWidth = 2;
+    _ctx.stroke();
+  }
+
+  function redraw() {
+    draw();
+  }
+
+  return { init, redraw };
+})();
+
+
+/* ============================================================
+   MODULE: Ticker (Marquee)
+   — Populates and runs the market ticker
+   ============================================================ */
+const Ticker = (() => {
+  const _items = [
+    { name: 'S&P 500', value: '5,321.41', change: '+1.23%', up: true },
+    { name: 'Gold', value: '2,412.80', change: '+0.67%', up: true },
+    { name: 'EUR/USD', value: '1.0847', change: '-0.12%', up: false },
+    { name: 'FTSE 100', value: '8,275.38', change: '+0.45%', up: true },
+    { name: 'Bitcoin', value: '67,842', change: '+2.34%', up: true },
+    { name: 'US 10Y', value: '4.28%', change: '-0.03%', up: false },
+    { name: 'Crude Oil', value: '78.45', change: '+0.89%', up: true },
+    { name: 'Nikkei 225', value: '38,646', change: '+1.12%', up: true },
+    { name: 'Silver', value: '28.34', change: '+1.56%', up: true },
+    { name: 'GBP/USD', value: '1.2691', change: '-0.08%', up: false },
+  ];
+
+  function init() {
+    const track = Utils.$('#tickerTrack');
+    if (!track) return;
+
+    // Build items HTML (duplicated for seamless loop)
+    const buildItems = () => _items.map(item => `
+      <div class="ticker__item">
+        <span class="ticker__item-name">${item.name}</span>
+        <span class="ticker__item-value ${item.up ? '' : 'down'}">${item.value}</span>
+        <span class="ticker__item-value ${item.up ? '' : 'down'}">${item.change}</span>
+      </div>
+      <div class="ticker__separator"></div>
+    `).join('');
+
+    track.innerHTML = buildItems() + buildItems();
+  }
+
+  return { init };
+})();
+
+
+/* ============================================================
+   MODULE: Mock API — Case Studies Data
+   — Factory pattern for generating case study objects
+   ============================================================ */
+const MockAPI = (() => {
+
+  /* Case Study Factory */
+  function createCaseStudy({ id, title, category, excerpt, image, resultValue, resultLabel, resultValue2, resultLabel2 }) {
+    return Object.freeze({
+      id,
+      title,
+      category,
+      excerpt,
+      image: image || `https://picsum.photos/seed/case-${id}/800/500.jpg`,
+      resultValue,
+      resultLabel,
+      resultValue2,
+      resultLabel2,
+    });
+  }
+
+  /* In-memory dataset */
+  const _caseStudies = [
+    createCaseStudy({
+      id: 'cs-1',
+      title: 'Multi-Generational Portfolio for a European Family Office',
+      category: 'Portfolio',
+      excerpt: 'Restructured a $180M concentrated equity position into a diversified, tax-efficient portfolio across 11 asset classes, reducing single-stock risk by 82% while maintaining growth trajectory.',
+      image: 'https://picsum.photos/seed/case-europe-family/800/500.jpg',
+      resultValue: '+24.7%',
+      resultLabel: 'Annual Return',
+      resultValue2: '-82%',
+      resultLabel2: 'Concentration Risk',
+    }),
+    createCaseStudy({
+      id: 'cs-2',
+      title: 'Private Equity Co-Investment Program',
+      category: 'Private Equity',
+      excerpt: 'Facilitated $45M in direct co-investments alongside top-quartile GPs across three continents, achieving a blended 2.8x net MOIC over a 4.5-year hold period.',
+      image: 'https://picsum.photos/seed/case-pe-coinvest/800/500.jpg',
+      resultValue: '2.8x',
+      resultLabel: 'Net MOIC',
+      resultValue2: '28.4%',
+      resultLabel2: 'Net IRR',
+    }),
+    createCaseStudy({
+      id: 'cs-3',
+      title: 'Cross-Border Tax Architecture',
+      category: 'Tax',
+      excerpt: 'Designed a multi-jurisdictional holding structure for a UK-based family with assets in Singapore, UAE, and Switzerland, reducing effective tax rate from 38% to 19% over three years.',
+      image: 'https://picsum.photos/seed/case-tax-arch/800/500.jpg',
+      resultValue: '-50%',
+      resultLabel: 'Effective Tax Rate',
+      resultValue2: '$12M+',
+      resultLabel2: 'Annual Savings',
+    }),
+    createCaseStudy({
+      id: 'cs-4',
+      title: 'Succession & Governance Framework',
+      category: 'Governance',
+      excerpt: 'Drafted and implemented a family constitution, investment committee charter, and next-gen education program for a third-generation Middle Eastern family with $600M in combined assets.',
+      image: 'https://picsum.photos/seed/case-governance/800/500.jpg',
+      resultValue: 'G3',
+      resultLabel: 'Generation Secured',
+      resultValue2: '100%',
+      resultLabel2: 'Alignment Score',
+    }),
+    createCaseStudy({
+      id: 'cs-5',
+      title: 'Hedging Against Macro Regime Shift',
+      category: 'Portfolio',
+      excerpt: 'Identified rising inflation risk 6 months before consensus. Rotated from duration-heavy bonds to TIPS, commodities, and floating-rate credit, protecting portfolio during the 2022 rate shock.',
+      image: 'https://picsum.photos/seed/case-macro-hedge/800/500.jpg',
+      resultValue: '+8.2%',
+      resultLabel: 'Return (2022)',
+      resultValue2: '-14%',
+      resultLabel2: 'Benchmark Return',
+    }),
+    createCaseStudy({
+      id: 'cs-6',
+      title: 'Venture Capital Access Program',
+      category: 'Private Equity',
+      excerpt: 'Built a curated VC portfolio of 18 companies across AI, biotech, and climate tech through fund-of-funds and direct allocations, with 3 companies achieving unicorn status within 36 months.',
+      image: 'https://picsum.photos/seed/case-vc-access/800/500.jpg',
+      resultValue: '3',
+      resultLabel: 'Unicorns',
+      resultValue2: '4.1x',
+      resultLabel2: 'Portfolio MOIC',
+    }),
+  ];
+
+  /* Testimonial Factory */
+  function createTestimonial({ id, name, role, avatar, quote, stars }) {
+    return Object.freeze({ id, name, role, avatar, quote, stars: stars || 5 });
+  }
+
+  const _testimonials = [
+    createTestimonial({
+      id: 't-1',
+      name: 'Jonathan Rothwell',
+      role: 'CEO, Rothwell Holdings',
+      avatar: 'https://picsum.photos/seed/avatar-jonathan/100/100.jpg',
+      quote: 'Aurum did not just manage our wealth — they restructured how our family thinks about capital. The depth of their macro research is unlike anything I have encountered in 30 years of working with private banks.',
+    }),
+    createTestimonial({
+      id: 't-2',
+      name: 'Sophia Al-Rashid',
+      role: 'Family Office Director',
+      avatar: 'https://picsum.photos/seed/avatar-sophia/100/100.jpg',
+      quote: 'The governance framework they built for us has fundamentally changed how our family makes decisions. Our next generation is now engaged, educated, and aligned around a shared vision. That is priceless.',
+    }),
+    createTestimonial({
+      id: 't-3',
+      name: 'Marcus Chen',
+      role: 'Tech Entrepreneur & Investor',
+      avatar: 'https://picsum.photos/seed/avatar-marcus/100/100.jpg',
+      quote: 'After selling my company, I needed someone who understood both liquid and illiquid strategies. Aurum constructed a portfolio that gives me PE access I could never get on my own, with institutional-grade risk controls.',
+    }),
+    createTestimonial({
+      id: 't-4',
+      name: 'Eleanor Whitfield',
+      role: 'Trustee, Whitfield Family Trust',
+      avatar: 'https://picsum.photos/seed/avatar-eleanor/100/100.jpg',
+      quote: 'Their tax architecture saved our trust over twelve million dollars in the first two years alone. More importantly, every structure was designed to be robust across regulatory changes — forward-thinking at its best.',
+    }),
+    createTestimonial({
+      id: 't-5',
+      name: 'David Nakamura',
+      role: 'CIO, Pacific Rim Capital',
+      avatar: 'https://picsum.photos/seed/avatar-david/100/100.jpg',
+      quote: 'I have referred four of my largest clients to Aurum. Their risk governance layer — the VaR monitoring, the tail-risk hedging — is something most wealth managers talk about but never actually implement. Aurum does.',
+    }),
+    createTestimonial({
+      id: 't-6',
+      name: 'Catherine Beaumont',
+      role: 'Philanthropist & Board Member',
+      avatar: 'https://picsum.photos/seed/avatar-catherine/100/100.jpg',
+      quote: 'What sets Aurum apart is their ability to integrate philanthropic goals into the investment strategy. Our foundation endowment is up 19% this year, and our charitable impact has doubled. Extraordinary.',
+    }),
+  ];
+
+  /**
+   * Simulate async fetch with delay
+   */
+  function fetchCaseStudies(filter = 'all') {
+    return new Promise((resolve) => {
+      setTimeout(() => {
+        if (filter === 'all') return resolve(_caseStudies);
+        return resolve(_caseStudies.filter(cs => cs.category === filter));
+      }, 300);
+    });
+  }
+
+  function fetchTestimonials() {
+    return new Promise((resolve) => {
+      setTimeout(() => resolve(_testimonials), 200);
+    });
+  }
+
+  function getCaseCategories() {
+    return ['all', ...new Set(_caseStudies.map(cs => cs.category))];
+  }
+
+  return { fetchCaseStudies, fetchTestimonials, getCaseCategories };
+})();
+
+
+/* ============================================================
+   MODULE: Case Studies Renderer
+   — Dynamically renders case cards from mock API data
+   ============================================================ */
+const CasesRenderer = (() => {
+  let _grid = null;
+  let _filtersContainer = null;
+  let _currentFilter = 'all';
+
+  async function init() {
+    _grid = Utils.$('#casesGrid');
+    _filtersContainer = Utils.$('#caseFilters');
+    if (!_grid || !_filtersContainer) return;
+
+    // Subscribe to filter state
+    StateManager.subscribe('activeCaseFilter', (filter) => {
+      _currentFilter = filter;
+      render();
+    });
+
+    // Build filter buttons
+    const categories = MockAPI.getCaseCategories();
+    const labels = { all: 'All', Portfolio: 'Portfolio', 'Private Equity': 'PE', Tax: 'Tax', Governance: 'Governance' };
+    categories.forEach(cat => {
+      const btn = Utils.createElement('button', {
+        className: `cases__filter-btn ${cat === 'all' ? 'active' : ''}`,
+        'data-filter': cat,
+        role: 'tab',
+        'aria-selected': cat === 'all' ? 'true' : 'false',
+        textContent: labels[cat] || cat,
+      });
+      btn.addEventListener('click', () => {
+        StateManager.setState({ activeCaseFilter: cat });
+        Utils.$$('.cases__filter-btn').forEach(b => {
+          b.classList.toggle('active', b.dataset.filter === cat);
+          b.setAttribute('aria-selected', b.dataset.filter === cat ? 'true' : 'false');
+        });
+      });
+      _filtersContainer.appendChild(btn);
+    });
+
+    // Initial render
+    await render();
+  }
+
+  async function render() {
+    const cases = await MockAPI.fetchCaseStudies(_currentFilter);
+
+    // Show loading state briefly
+    _grid.style.opacity = '0.5';
+    _grid.style.transform = 'translateY(10px)';
+
+    setTimeout(() => {
+      _grid.innerHTML = cases.map(cs => `
+        <article class="case-card" data-reveal>
+          <div class="case-card__image">
+            <img src="${cs.image}" alt="${cs.title}" loading="lazy">
+            <span class="case-card__category">${cs.category}</span>
+          </div>
+          <div class="case-card__body">
+            <h3 class="case-card__title">${cs.title}</h3>
+            <p class="case-card__text">${cs.excerpt}</p>
+            <div class="case-card__results">
+              <div>
+                <div class="case-card__result-value">${cs.resultValue}</div>
+                <div class="case-card__result-label">${cs.resultLabel}</div>
+              </div>
+              <div>
+                <div class="case-card__result-value">${cs.resultValue2}</div>
+                <div class="case-card__result-label">${cs.resultLabel2}</div>
+              </div>
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      _grid.style.opacity = '1';
+      _grid.style.transform = 'translateY(0)';
+      _grid.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+
+      // Re-observe new elements for reveal
+      if (typeof RevealObserver !== 'undefined') {
+        RevealObserver.destroy();
+        RevealObserver.init();
+      }
+    }, 150);
+  }
+
+  return { init, render };
+})();
+
+
+/* ============================================================
+   MODULE: Testimonials Renderer
+   — Dynamically renders testimonial cards from mock API
+   ============================================================ */
+const TestimonialsRenderer = (() => {
+  async function init() {
+    const grid = Utils.$('#testimonialsGrid');
+    if (!grid) return;
+
+    const testimonials = await MockAPI.fetchTestimonials();
+    grid.innerHTML = testimonials.map(t => `
+      <article class="testimonial-card" data-reveal>
+        <div class="testimonial-card__stars">
+          ${'<i class="fas fa-star"></i>'.repeat(t.stars)}
+        </div>
+        <p class="testimonial-card__quote">${t.quote}</p>
+        <div class="testimonial-card__author">
+          <img class="testimonial-card__avatar" src="${t.avatar}" alt="${t.name}" loading="lazy">
+          <div>
+            <div class="testimonial-card__name">${t.name}</div>
+            <div class="testimonial-card__role">${t.role}</div>
+          </div>
+        </div>
+      </article>
+    `).join('');
+
+    // Re-observe for reveal
+    if (typeof RevealObserver !== 'undefined') {
+      RevealObserver.destroy();
+      RevealObserver.init();
+    }
+  }
+
+  return { init };
+})();
+
+
+/* ============================================================
+   MODULE: Form Controller
+   — Multi-step validation engine with custom rules
+   ============================================================ */
+const FormController = (() => {
+  const TOTAL_STEPS = 3;
+  let _currentStep = 1;
+
+  /* Validation rule definitions */
+  const _rules = {
+    firstName: {
+      required: true,
+      minLength: 2,
+      message: 'First name must be at least 2 characters',
+    },
+    lastName: {
+      required: true,
+      minLength: 2,
+      message: 'Last name must be at least 2 characters',
+    },
+    email: {
+      required: true,
+      pattern: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+      message: 'Please enter a valid email address',
+    },
+    investRange: {
+      required: true,
+      message: 'Please select an investment range',
+    },
+    investHorizon: {
+      required: true,
+      message: 'Please select an investment horizon',
+    },
+    riskTolerance: {
+      required: true,
+      message: 'Please select your risk tolerance',
+    },
+  };
+
+  /**
+   * Validate a single field
+   * @returns {boolean}
+   */
+  function validateField(name) {
+    const input = Utils.$(`[name="${name}"]`);
+    const errorEl = Utils.$(`#${name}Error`);
+    if (!input || !_rules[name]) return true;
+
+    const rule = _rules[name];
+    const value = input.value.trim();
+    let isValid = true;
+
+    if (rule.required && !value) {
+      isValid = false;
+    } else if (rule.minLength && value.length < rule.minLength) {
+      isValid = false;
+    } else if (rule.pattern && !rule.pattern.test(value)) {
+      isValid = false;
+    }
+
+    // Update UI
+    input.classList.toggle('error', !isValid);
+    input.classList.toggle('success', isValid && value.length > 0);
+    if (errorEl) {
+      errorEl.textContent = isValid ? '' : (rule.message || 'This field is invalid');
+      errorEl.classList.toggle('visible', !isValid);
+    }
+
+    return isValid;
+  }
+
+  /**
+   * Validate all fields in the current step
+   * @returns {boolean}
+   */
+  function validateCurrentStep() {
+    let stepFields = [];
+    if (_currentStep === 1) stepFields = ['firstName', 'lastName', 'email'];
+    else if (_currentStep === 2) stepFields = ['investRange', 'investHorizon', 'riskTolerance'];
+    else return true; // Step 3 has no required fields
+
+    let allValid = true;
+    stepFields.forEach(name => {
+      if (!validateField(name)) allValid = false;
+    });
+    return allValid;
+  }
+
+  /**
+   * Update step indicator UI
+   */
+  function updateStepUI() {
+    const dots = Utils.$$('.form-step-dot');
+    const steps = Utils.$$('.form-step');
+
+    dots.forEach((dot, i) => {
+      dot.classList.remove('active', 'completed');
+      if (i + 1 === _currentStep) dot.classList.add('active');
+      else if (i + 1 < _currentStep) dot.classList.add('completed');
+    });
+
+    steps.forEach((step) => {
+      const stepNum = parseInt(step.dataset.step);
+      step.classList.toggle('active', stepNum === _currentStep);
+    });
+
+    StateManager.setState({ currentFormStep: _currentStep });
+  }
+
+  /**
+   * Go to next step (public, called from onclick)
+   */
+  function nextStep() {
+    if (!validateCurrentStep()) {
+      ToastManager.show('Please complete all required fields', 'error');
+      return;
+    }
+    if (_currentStep < TOTAL_STEPS) {
+      _currentStep++;
+      updateStepUI();
+      // Scroll form into view
+      const formCard = Utils.$('.form-card');
+      if (formCard) formCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }
+
+  /**
+   * Go to previous step (public)
+   */
+  function prevStep() {
+    if (_currentStep > 1) {
+      _currentStep--;
+      updateStepUI();
+    }
+  }
+
+  /**
+   * Submit the form (public)
+   */
+  function submit() {
+    // Hide all steps, show success
+    Utils.$$('.form-step').forEach(s => s.classList.remove('active'));
+    Utils.$('.form-steps-indicator').style.display = 'none';
+    const success = Utils.$('#formSuccess');
+    if (success) success.classList.add('active');
+    ToastManager.show('Your consultation request has been submitted successfully', 'success');
+  }
+
+  /**
+   * Attach real-time validation listeners
+   */
+  function attachListeners() {
+    Object.keys(_rules).forEach(name => {
+      const input = Utils.$(`[name="${name}"]`);
+      if (!input) return;
+      // Validate on blur
+      input.addEventListener('blur', () => validateField(name));
+      // Clear error on input
+      input.addEventListener('input', Utils.debounce(() => {
+        const errorEl = Utils.$(`#${name}Error`);
+        if (input.classList.contains('error')) {
+          validateField(name);
+        }
+      }, 300));
+      // For select elements, validate on change
+      if (input.tagName === 'SELECT') {
+        input.addEventListener('change', () => validateField(name));
+      }
+    });
+  }
+
+  function init() {
+    _currentStep = 1;
+    attachListeners();
+  }
+
+  return { init, nextStep, prevStep, submit };
+})();
+
+
+/* ============================================================
+   MODULE: Toast Manager
+   — Non-blocking notification system
+   ============================================================ */
+const ToastManager = (() => {
+  const _container = null;
+  const _icons = {
+    success: 'fas fa-check-circle',
+    error: 'fas fa-exclamation-circle',
+    info: 'fas fa-info-circle',
+  };
+
+  function getContainer() {
+    return Utils.$('#toastContainer');
+  }
+
+  /**
+   * Show a toast notification
+   * @param {string} message
+   * @param {'success'|'error'|'info'} type
+   * @param {number} duration — ms before auto-remove
+   */
+  function show(message, type = 'info', duration = 4000) {
+    const container = getContainer();
+    if (!container) return;
+
+    const toast = Utils.createElement('div', {
+      className: `toast toast--${type}`,
+      role: 'alert',
+    });
+    toast.innerHTML = `
+      <span class="toast__icon"><i class="${_icons[type] || _icons.info}"></i></span>
+      <span>${message}</span>
+    `;
+
+    container.appendChild(toast);
+
+    // Auto-remove
+    setTimeout(() => {
+      toast.classList.add('removing');
+      setTimeout(() => toast.remove(), 350);
+    }, duration);
+  }
+
+  return { show };
+})();
+
+
+/* ============================================================
+   MODULE: Smooth Scroll for Anchor Links
+   ============================================================ */
+const SmoothScroll = (() => {
+  function init() {
+    Utils.$$('a[href^="#"]').forEach(link => {
+      link.addEventListener('click', (e) => {
+        const targetId = link.getAttribute('href');
+        if (targetId === '#') return;
+        const target = Utils.$(targetId);
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+  }
+  return { init };
+})();
+
+
+/* ============================================================
+   MODULE: Resize Handler
+   — Redraws canvas on window resize (debounced)
+   ============================================================ */
+const ResizeHandler = (() => {
+  function init() {
+    const handleResize = Utils.debounce(() => {
+      if (typeof HeroChart !== 'undefined') HeroChart.redraw();
+    }, 250);
+    window.addEventListener('resize', handleResize);
+  }
+  return { init };
+})();
+
+
+/* ============================================================
+   MODULE: Keyboard Accessibility
+   — Focus management and keyboard navigation enhancements
+   ============================================================ */
+const A11y = (() => {
+  function init() {
+    // Ensure all interactive elements are focusable
+    Utils.$$('.case-card, .services__card, .testimonial-card').forEach(card => {
+      if (!card.getAttribute('tabindex')) {
+        card.setAttribute('tabindex', '0');
+      }
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          const link = Utils.$('a', card);
+          if (link) link.click();
+        }
+      });
+    });
+
+    // Skip to main content (if needed, add a skip link)
+    // The semantic structure already supports screen readers
+  }
+  return { init };
+})();
+
+
+/* ============================================================
+   MODULE: Performance Monitor
+   — Logs key performance metrics in development
+   ============================================================ */
+const PerfMonitor = (() => {
+  function init() {
+    // Measure FCP and LCP if supported
+    if ('PerformanceObserver' in window) {
+      try {
+        const fcpObserver = new PerformanceObserver((list) => {
+          const entries = list.getEntriesByName('first-contentful-paint');
+          if (entries.length) {
+            console.log(`[Perf] FCP: ${Math.round(entries[0].startTime)}ms`);
+            fcpObserver.disconnect();
+          }
+        });
+        fcpObserver.observe({ type: 'paint', buffered: true });
+
+        const lcpObserver = new PerformanceObserver((list) => {
+          const entries = list.getEntries();
+          const last = entries[entries.length - 1];
+          if (last) {
+            console.log(`[Perf] LCP: ${Math.round(last.startTime)}ms`);
+            lcpObserver.disconnect();
+          }
+        });
+        lcpObserver.observe({ type: 'largest-contentful-paint', buffered: true });
+      } catch (e) {
+        /* Observer not supported — silent fail */
+      }
+    }
+  }
+  return { init };
+})();
+
+
+/* ============================================================
+   INITIALIZATION — Boot sequence with DOMContentLoaded
+   ============================================================ */
+document.addEventListener('DOMContentLoaded', () => {
+  // Layer 1: Core infrastructure
+  Preloader.init();
+  StateManager.setState({ theme: StateManager.loadPersistedTheme() });
+  ThemeController.init();
+  StateManager.persistTheme(StateManager.getState().theme);
+
+  // Layer 2: UI controllers
+  ScrollController.init();
+  MobileMenu.init();
+  SmoothScroll.init();
+
+  // Layer 3: Dynamic content (async)
+  CasesRenderer.init();
+  TestimonialsRenderer.init();
+  Ticker.init();
+
+  // Layer 4: Interactive features
+  FormController.init();
+  HeroChart.init();
+  TimelineController.init();
+
+  // Layer 5: Observers and utilities
+  // Delay reveal observer slightly to let dynamic content render
+  setTimeout(() => {
+    RevealObserver.init();
+  }, 100);
+
+  ResizeHandler.init();
+  A11y.init();
+  PerfMonitor.init();
+
+  console.log(
+    '%c Aurum Capital %c Strategic Wealth Architecture ',
+    'background:#d4a843;color:#0a0a0a;font-weight:bold;padding:4px 8px;border-radius:4px 0 0 4px;',
+    'background:#1a1a1a;color:#d4a843;padding:4px 8px;border-radius:0 4px 4px 0;'
+  );
+});
+</script>
+</body>
+</html>
